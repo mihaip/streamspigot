@@ -1,15 +1,15 @@
 <script lang="ts">
-    import {USER_LINK_COLOR} from "$lib/constants";
+    import {USER_LINK_STYLE} from "$lib/constants";
     import type {StatusAccount} from "$lib/status";
 
-    let {
-        account,
-    }: {
-        account: StatusAccount;
-    } = $props();
+    let {account}: {account: StatusAccount} = $props();
 </script>
 
-<b>{account.displayName}</b>
-<a href={account.url} rel="external" style="text-decoration:none">
-    <font color={USER_LINK_COLOR}>@{account.username}</font>
-</a>
+<!-- NNW strips line-height; pull the handle up by the reader line box's extra leading. -->
+<b style="display:block">{account.displayName}</b>
+<a
+    href={account.url}
+    rel="external"
+    style="{USER_LINK_STYLE};opacity:.7;text-decoration:none;display:block;margin-top:calc(1.15em - 1lh)"
+    >@{account.username}</a
+>

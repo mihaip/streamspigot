@@ -12,8 +12,12 @@
 </script>
 
 {#each statuses as status (status.id)}
-    <div style="margin: 1em 0">
-        <h1>{status.titleText}</h1>
-        <StatusDisplay {status} {includeStatusJson} />
-    </div>
+    <article class="feed-item">
+        <h1 class="articleTitle">
+            <a href={status.permalink} rel="external">{status.titleText}</a>
+        </h1>
+        <div class="articleBody">
+            <StatusDisplay {status} {includeStatusJson} />
+        </div>
+    </article>
 {/each}

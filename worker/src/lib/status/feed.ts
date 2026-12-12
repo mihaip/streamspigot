@@ -2,6 +2,7 @@ import StatusDisplay from "$lib/components/StatusDisplay.svelte";
 import StatusDisplayDebugHtml from "$lib/components/StatusDisplayDebugHtml.svelte";
 import {render} from "svelte/server";
 import type {Status} from ".";
+import debugStyles from "./debug-html.css?inline";
 
 export function renderFeed(
     statuses: Status[],
@@ -16,21 +17,12 @@ export function renderFeed(
         body = `<!DOCTYPE html>
 <html>
     <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escape(metadata.title)}</title>
-    <style>
-    /* Simulate some styles that NetNewsWire injects, to make testing easier */
-    img.nnw-nozoom {
-        max-width: 100%;
-    }
-    a {
-        text-decoration: underline;
-        text-decoration-color: blue;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 2px;
-    }
-    </style>
+    <style>${debugStyles}</style>
     </head>
-    <body>${statusesHtml}</body>
+    <body><main>${statusesHtml}</main></body>
 </html>`;
     } else if (output === "atom") {
         body = xml`<?xml version="1.0"?>

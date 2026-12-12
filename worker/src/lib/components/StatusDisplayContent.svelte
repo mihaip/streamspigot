@@ -51,14 +51,7 @@
                     alt={attachment.description}
                     class="nnw-nozoom"
                     style="border: 0" /></a>
-        {:else if attachment.type === "video"}
-            <!-- svelte-ignore a11y_media_has_caption -->
-            <video
-                src={attachment.url}
-                poster={attachment.posterUrl}
-                autoplay
-                loop></video>
-        {:else if attachment.type === "gifv"}
+        {:else if attachment.type === "video" || attachment.type === "gifv"}
             <!-- svelte-ignore a11y_media_has_caption -->
             <video
                 src={attachment.url}
@@ -82,38 +75,27 @@
             frameborder="0"></iframe>
     </div>
 {:else if card}
-    <!-- Can't use flexbox or real tables due to NetNewsWire style stripping. -->
     <div style="margin-top:1em;border-radius:4px;border:solid 1px #ccc;">
-        <div style="display:table;width:100%">
-            <div style="display:table-row">
-                {#if card.imageUrl}
-                    <div
-                        style="display:table-cell;vertical-align:top;width:128px;padding:2px;">
-                        <a href={card.url} rel="external"
-                            ><img
-                                src={card.imageUrl}
-                                alt={card.title}
-                                class="nnw-nozoom"
-                                width="128"
-                                style="border:0;border-radius:4px;overflow:hidden;max-width:none" /></a>
-                    </div>
-                {/if}
-                <div style="display:table-cell;vertical-align:top;padding:2px;">
-                    <a
-                        href={card.url}
-                        rel="external"
-                        style="text-decoration:none"
-                        ><b>{card.title}</b></a
-                    ><br />{card.description}
-                </div>
-            </div>
+        {#if card.imageUrl}
+            <a href={card.url} rel="external" style="display:block"
+                ><img
+                    src={card.imageUrl}
+                    alt={card.title}
+                    class="nnw-nozoom"
+                    style="display:block;border:0;width:100%;border-radius:4px" /></a>
+        {/if}
+        <div style="padding:.5em">
+            <a href={card.url} rel="external" style="text-decoration:none"
+                ><b>{card.title}</b></a
+            >
+            {#if card.description}<br />{card.description}{/if}
         </div>
     </div>
 {/if}
 
 {#if status.quote}
     <div
-        style="margin-top:1em;border-radius:4px;border:solid 1px #ccc;padding:8px;">
+        style="margin-top:1em;border-left:solid 4px #999;padding-left:.5em;">
         <StatusDisplay status={status.quote} />
     </div>
 {/if}

@@ -1,0 +1,123 @@
+/* Reader defaults based on NetNewsWire's default theme. HTML debug output only. */
+:root {
+    color-scheme: light dark;
+    --accent-color: #086aee;
+    --divider-color: #00000026;
+    --code-background: #eee;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --accent-color: #5e9ef4;
+        --divider-color: #ffffff33;
+        --code-background: #333;
+    }
+}
+
+body {
+    max-width: 36em;
+    margin: 0 auto;
+    padding: 40px 48px 64px;
+    background: Canvas;
+    color: CanvasText;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 24px 20px 40px;
+    }
+}
+
+.feed-item {
+    padding-bottom: 2em;
+}
+
+.feed-item + .feed-item {
+    padding-top: 2em;
+    border-top: 1px solid var(--divider-color);
+}
+
+.articleTitle {
+    margin: 0;
+    font-size: 1.85rem;
+    line-height: 1.15;
+}
+
+.articleBody {
+    margin-top: 20px;
+    line-height: 1.6em;
+}
+
+body a,
+body a:visited,
+body a * {
+    color: var(--accent-color);
+}
+
+a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+        in srgb,
+        var(--accent-color) 40%,
+        transparent
+    );
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.articleTitle a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.articleBody a {
+    padding: 0 1px;
+}
+
+.articleBody img,
+.articleBody video,
+.articleBody figure,
+.articleBody div,
+.articleBody object {
+    max-width: 100%;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+.articleBody iframe {
+    max-width: 100%;
+}
+
+blockquote {
+    margin-inline: 0;
+    padding-inline-start: 15px;
+    border-inline-start: 3px solid var(--divider-color);
+}
+
+table {
+    border-collapse: collapse;
+    font-size: inherit;
+}
+
+td,
+th {
+    padding: 4px 8px;
+}
+
+pre {
+    overflow: auto;
+    padding: 12px;
+    border-radius: 4px;
+    background: var(--code-background);
+    font-size: 0.85em;
+    line-height: 1.4;
+    white-space: pre;
+}
+
+pre,
+code {
+    font-family: ui-monospace, Menlo, monospace;
+}
