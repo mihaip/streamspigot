@@ -19,5 +19,9 @@ export const load: PageServerLoad = async event => {
         return error(404, "Unknown feed ID");
     }
 
-    return {videoId};
+    return {
+        videoId,
+        title: event.url.searchParams.get("title")?.trim() || "YouTube Video",
+        channel: event.url.searchParams.get("channel")?.trim() || null,
+    };
 };

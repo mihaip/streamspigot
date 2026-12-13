@@ -424,8 +424,20 @@ export class MastoFeederController {
         return `${this.#baseUrl()}/feed/${session.feedId}/parent/${statusId}`;
     }
 
-    youtubeEmbedUrl(session: MastoFeederSession, videoId: string): string {
-        return `${this.#baseUrl()}/feed/${session.feedId}/youtube/${videoId}`;
+    youtubeEmbedUrl(
+        session: MastoFeederSession,
+        videoId: string,
+        title: string,
+        channel?: string
+    ): string {
+        const url = new URL(
+            `${this.#baseUrl()}/feed/${session.feedId}/youtube/${videoId}`
+        );
+        url.searchParams.set("title", title);
+        if (channel) {
+            url.searchParams.set("channel", channel);
+        }
+        return url.toString();
     }
 
     #redirectUrl(): string {

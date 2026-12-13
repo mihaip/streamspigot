@@ -15,7 +15,11 @@ export type MastodonAdapterEnv = {
     timeZone: string;
     useLocalUrls: boolean;
     statusParentUrlGenerator: (statusId: string) => string;
-    youtubeEmbedUrlGenerator: (videoId: string) => string;
+    youtubeEmbedUrlGenerator: (
+        videoId: string,
+        title: string,
+        channel?: string
+    ) => string;
 };
 
 export function toStatus(
@@ -248,9 +252,12 @@ function cardIframe(
             videoId = extractYouTubeVideoIDFromContent(status.content);
         }
         if (videoId) {
+            const title = card.title.trim() || "YouTube Video";
+            const channel =
+                card.authors?.[0]?.name.trim() || card.authorName?.trim();
             return {
-                url: env.youtubeEmbedUrlGenerator(videoId),
-                title: "YouTube Video",
+                url: env.youtubeEmbedUrlGenerator(videoId, title, channel),
+                title,
                 width: 392,
                 height: 260,
             };
