@@ -1,4 +1,4 @@
-import {generateSubscribeUrl} from "$lib/feeder/subscribe-url";
+import {generateSubscribeUrl} from "@/lib/feeder/subscribe-url";
 import type {RequestHandler} from "./$types";
 
 export const POST: RequestHandler = async ({request, url}) => {

@@ -1,6 +1,6 @@
 <script lang="ts">
-    import {USER_LINK_STYLE} from "$lib/constants";
-    import type {StatusAccount} from "$lib/status";
+    import {USER_LINK_STYLE} from "@/lib/constants";
+    import type {StatusAccount} from "@/lib/status";
 
     let {account}: {account: StatusAccount} = $props();
 </script>

@@ -1,10 +1,10 @@
-import {APP_NAME} from "$lib/constants";
+import {APP_NAME} from "@/lib/constants";
 import {errorMessage, errorSummary} from "./log";
 import {feedOutputResponse, jsonResponse} from "./response";
-import {escapeHtml, escapeHtmlAttribute} from "$lib/html";
-import type {KV} from "$lib/kv";
-import {renderFeed, type FeedOptions, type FeedOutput} from "$lib/status/feed";
-import type {Status, StatusProvider} from "$lib/status";
+import {escapeHtml, escapeHtmlAttribute} from "@/lib/html";
+import type {KV} from "@/lib/kv";
+import {renderFeed, type FeedOptions, type FeedOutput} from "@/lib/status/feed";
+import type {Status, StatusProvider} from "@/lib/status";
 
 export class FeedErrors {
     #kv: KV;

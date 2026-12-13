@@ -1,5 +1,5 @@
-import {APP_NAME} from "$lib/constants";
-import {renderFeed, type FeedOptions, type FeedOutput} from "$lib/status/feed";
+import {APP_NAME} from "@/lib/constants";
+import {renderFeed, type FeedOptions, type FeedOutput} from "@/lib/status/feed";
 import {AppBskyFeedDefs, type Agent} from "@atproto/api";
 import type {SkyFeederSession} from "./types";
 import {toStatus, type BlueskyAdapterEnv} from "./status-adapter";

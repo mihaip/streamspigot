@@ -1,4 +1,4 @@
-import {APP_NAME} from "$lib/constants";
+import {APP_NAME} from "@/lib/constants";
 import {
     error,
     redirect,
@@ -6,11 +6,11 @@ import {
     type Redirect,
     type RequestEvent,
 } from "@sveltejs/kit";
-import {createOAuthAPIClient, createRestAPIClient} from "$lib/masto";
-import {errorMessage, sanitizeLogString} from "$lib/feeder/log";
+import {createOAuthAPIClient, createRestAPIClient} from "@/lib/masto";
+import {errorMessage, sanitizeLogString} from "@/lib/feeder/log";
 import {MastoFeederKV} from "./kv";
 import {WorkerKV} from "../kv";
-import {FeedErrors} from "$lib/feeder/errors";
+import {FeedErrors} from "@/lib/feeder/errors";
 import {
     renderTimelineErrorFeed,
     timelineErrorKind,
@@ -22,11 +22,11 @@ import {
     type MastoFeederAuthRequest,
     type MastoFeederPrefs,
 } from "./types";
-import type {FeedOptions, FeedOutputType} from "$lib/status/feed";
+import type {FeedOptions, FeedOutputType} from "@/lib/status/feed";
 import {renderSearchFeed, renderTimelineFeed} from "./feed";
-import {feedOutputResponse} from "$lib/feeder/response";
-import {DEFAULT_TIME_ZONE} from "$lib/feeder/prefs";
-import {searchFeedUrl, searchQueryError} from "$lib/feeder/search";
+import {feedOutputResponse} from "@/lib/feeder/response";
+import {DEFAULT_TIME_ZONE} from "@/lib/feeder/prefs";
+import {searchFeedUrl, searchQueryError} from "@/lib/feeder/search";
 import {
     MASTO_FEEDER_SCOPES as SCOPES,
     appScopeStatus,
@@ -54,7 +54,7 @@ export class MastoFeederController {
 
     constructor(event: RequestEvent) {
         const {cookies, url} = event;
-        const kv = WorkerKV.fromEvent(event);
+        const kv = WorkerKV.fromEnv();
         this.#kv = new MastoFeederKV(kv);
         this.#feedErrors = new FeedErrors(kv, MASTO_FEEDER_ERROR_PROVIDER);
         this.#appProtocol = url.protocol;
@@ -90,7 +90,9 @@ export class MastoFeederController {
             AUTH_REQUEST_COOKIE_OPTIONS
         );
 
-        return redirect(302, this.#getAuthUrl(app, authRequest));
+        return redirect(302, this.#getAuthUrl(app, authRequest), {
+            external: true,
+        });
     }
 
     async handleSignInCallback(
@@ -241,7 +243,7 @@ export class MastoFeederController {
         if (!parent.url) {
             return error(404, "Ancestor has no URL");
         }
-        return redirect(302, parent.url);
+        return redirect(302, parent.url, {external: true});
     }
 
     async handleTimelineFeed(

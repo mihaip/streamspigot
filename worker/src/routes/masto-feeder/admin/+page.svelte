@@ -1,8 +1,8 @@
 <script lang="ts">
     import {enhance} from "$app/forms";
     import {resolve} from "$app/paths";
-    import Layout from "$lib/components/Layout.svelte";
-    import type {SubmitFunction} from "@sveltejs/kit";
+    import Layout from "@/lib/components/Layout.svelte";
+    import type {SubmitFunction} from "$app/forms";
     import type {ActionData, PageData} from "./$types";
 
     let {data, form}: {data: PageData; form: ActionData} = $props();

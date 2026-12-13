@@ -4,7 +4,7 @@
         MAX_SEARCH_QUERY_LENGTH,
         searchFeedUrl,
         searchQueryError,
-    } from "$lib/feeder/search";
+    } from "@/lib/feeder/search";
     import FeedLink from "./FeedLink.svelte";
 
     let {

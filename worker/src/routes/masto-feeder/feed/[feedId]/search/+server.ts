@@ -1,5 +1,5 @@
-import {MastoFeederController} from "$lib/masto-feeder/controller";
-import {parseFeedOptions} from "$lib/feeder/feed-options";
+import {MastoFeederController} from "@/lib/masto-feeder/controller";
+import {parseFeedOptions} from "@/lib/feeder/feed-options";
 import {error} from "@sveltejs/kit";
 import type {RequestHandler} from "./$types";
 

@@ -1,9 +1,9 @@
 import {error, type RequestEvent} from "@sveltejs/kit";
-import {WorkerKV} from "$lib/kv";
-import {type FeedOutputType} from "$lib/status/feed";
-import type {FeedOptions} from "$lib/status/feed";
-import {feedOutputResponse} from "$lib/feeder/response";
-import {searchFeedUrl, searchQueryError} from "$lib/feeder/search";
+import {WorkerKV} from "@/lib/kv";
+import {type FeedOutputType} from "@/lib/status/feed";
+import type {FeedOptions} from "@/lib/status/feed";
+import {feedOutputResponse} from "@/lib/feeder/response";
+import {searchFeedUrl, searchQueryError} from "@/lib/feeder/search";
 import {TweeterFeederKV} from "./kv";
 import {
     fetchErrorForUsername,
@@ -27,7 +27,7 @@ export class TweeterFeederController {
 
     constructor(event: RequestEvent) {
         const {url} = event;
-        this.#kv = new TweeterFeederKV(WorkerKV.fromEvent(event));
+        this.#kv = new TweeterFeederKV(WorkerKV.fromEnv());
         this.#appProtocol = url.protocol;
         this.#appHost = url.host;
     }

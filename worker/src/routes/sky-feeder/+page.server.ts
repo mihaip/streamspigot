@@ -2,8 +2,8 @@ import {
     SkyFeederController,
     isOAuthSessionUnavailable,
     resolvePrefs,
-} from "$lib/sky-feeder/controller";
-import {errorMessage} from "$lib/feeder/log";
+} from "@/lib/sky-feeder/controller";
+import {errorMessage} from "@/lib/feeder/log";
 import {isValidHandle} from "@atproto/syntax";
 import {fail} from "@sveltejs/kit";
 

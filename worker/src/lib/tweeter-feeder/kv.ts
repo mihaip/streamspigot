@@ -1,4 +1,4 @@
-import type {KV} from "$lib/kv";
+import type {KV} from "@/lib/kv";
 import {parseSessions} from "./fetcher";
 import type {TweeterFeederSession} from "./types";
 

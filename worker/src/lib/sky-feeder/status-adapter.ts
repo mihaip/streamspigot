@@ -3,9 +3,9 @@ import type {
     StatusAccount,
     StatusAttachment,
     StatusCard,
-} from "$lib/status";
-import {escapeHtml, escapeHtmlAttribute} from "$lib/html";
-import {truncate} from "$lib/strings";
+} from "@/lib/status";
+import {escapeHtml, escapeHtmlAttribute} from "@/lib/html";
+import {truncate} from "@/lib/strings";
 import {
     AppBskyEmbedExternal,
     AppBskyEmbedImages,

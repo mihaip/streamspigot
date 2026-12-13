@@ -1,4 +1,4 @@
-import {SkyFeederController} from "$lib/sky-feeder/controller";
+import {SkyFeederController} from "@/lib/sky-feeder/controller";
 import {type RequestHandler} from "@sveltejs/kit";
 
 export const GET: RequestHandler = async event => {

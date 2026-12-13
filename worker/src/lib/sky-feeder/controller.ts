@@ -5,15 +5,16 @@ import {
     type Redirect,
     type RequestEvent,
 } from "@sveltejs/kit";
-import {dev} from "$app/environment";
+import {dev} from "$app/env";
+import {env, waitUntil} from "cloudflare:workers";
 import {requestLocalLock} from "@atproto/oauth-client-node";
-import {errorMessage, errorSummary, sanitizeLogString} from "$lib/feeder/log";
-import {feedOutputResponse, jsonResponse} from "$lib/feeder/response";
-import {resolveFeederPrefs} from "$lib/feeder/prefs";
-import {searchFeedUrl, searchQueryError} from "$lib/feeder/search";
-import {WorkerKV} from "$lib/kv";
+import {errorMessage, errorSummary, sanitizeLogString} from "@/lib/feeder/log";
+import {feedOutputResponse, jsonResponse} from "@/lib/feeder/response";
+import {resolveFeederPrefs} from "@/lib/feeder/prefs";
+import {searchFeedUrl, searchQueryError} from "@/lib/feeder/search";
+import {WorkerKV} from "@/lib/kv";
 import {SkyFeederKV} from "./kv";
-import {FeedErrors, type FeedErrorKind} from "$lib/feeder/errors";
+import {FeedErrors, type FeedErrorKind} from "@/lib/feeder/errors";
 import {
     createSkyAgent,
     createSkyOAuthClient,
@@ -26,7 +27,7 @@ import {
 import {createSkyOAuthRequestLock} from "./oauth-lock";
 import {renderSearchFeed, renderTimelineFeed} from "./feed";
 import {renderTimelineErrorFeed, SKY_FEEDER_ERROR_PROVIDER} from "./errors";
-import type {FeedOutputType, FeedOptions} from "$lib/status/feed";
+import type {FeedOutputType, FeedOptions} from "@/lib/status/feed";
 import type {SkyFeederPrefs, SkyFeederSession} from "./types";
 
 const SESSION_COOKIE_NAME = "skyfeeder-session";
@@ -35,10 +36,6 @@ const SESSION_COOKIE_OPTIONS = {
 };
 
 let warnedAboutDevLocalLock = false;
-
-type SkyFeederEnv = Env & {
-    ATPROTO_OAUTH_PRIVATE_JWK?: string;
-};
 
 type SkyFeederProfile = {
     handle: string;
@@ -52,12 +49,10 @@ export class SkyFeederController {
     #cookies: Cookies;
     #privateJwk: string | undefined;
     #oauthLockNamespace: DurableObjectNamespace | undefined;
-    #executionContext: ExecutionContext | undefined;
 
     constructor(event: RequestEvent) {
-        const {cookies, platform, url} = event;
-        const env = platform?.env as SkyFeederEnv | undefined;
-        const kv = WorkerKV.fromEvent(event);
+        const {cookies, url} = event;
+        const kv = WorkerKV.fromEnv();
         this.#kv = new SkyFeederKV(kv);
         this.#feedErrors = new FeedErrors(kv, SKY_FEEDER_ERROR_PROVIDER);
         this.#appProtocol = url.protocol;
@@ -65,7 +60,6 @@ export class SkyFeederController {
         this.#cookies = cookies;
         this.#privateJwk = env?.ATPROTO_OAUTH_PRIVATE_JWK;
         this.#oauthLockNamespace = env?.SKY_OAUTH_LOCK;
-        this.#executionContext = platform?.ctx ?? platform?.context;
     }
 
     async getSession(): Promise<SkyFeederSession | null> {
@@ -110,7 +104,7 @@ export class SkyFeederController {
             throw error;
         }
 
-        return redirect(302, authUrl);
+        return redirect(302, authUrl, {external: true});
     }
 
     async handleSignInCallback(params: URLSearchParams): Promise<Response> {
@@ -209,7 +203,7 @@ export class SkyFeederController {
             });
             const agentPromise = this.#getAgent(session.did, "feed");
             // Persist rotated single-use tokens even if the client disconnects.
-            this.#executionContext?.waitUntil(agentPromise.catch(() => {}));
+            waitUntil(agentPromise.catch(() => {}));
             const agent = await agentPromise;
             console.info("sky-feeder:feed-auth", {
                 step: "restore:success",
@@ -274,7 +268,7 @@ export class SkyFeederController {
         try {
             const agentPromise = this.#getAgent(session.did, "search-feed");
             // Persist rotated single-use tokens even if the client disconnects.
-            this.#executionContext?.waitUntil(agentPromise.catch(() => {}));
+            waitUntil(agentPromise.catch(() => {}));
             const agent = await agentPromise;
             return feedOutputResponse(
                 await renderSearchFeed(

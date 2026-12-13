@@ -1,5 +1,5 @@
-import {MastoFeederController} from "$lib/masto-feeder/controller";
-import {parseFeedOptions} from "$lib/feeder/feed-options";
+import {MastoFeederController} from "@/lib/masto-feeder/controller";
+import {parseFeedOptions} from "@/lib/feeder/feed-options";
 import {error, type RequestHandler} from "@sveltejs/kit";
 
 export const GET: RequestHandler = async event => {

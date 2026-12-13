@@ -1,6 +1,6 @@
 import type {Agent} from "@atproto/api";
-import {sortSearchStatuses} from "$lib/feeder/search";
-import type {FeedOptions} from "$lib/status/feed";
+import {sortSearchStatuses} from "@/lib/feeder/search";
+import type {FeedOptions} from "@/lib/status/feed";
 import {toStatusFromPost, type BlueskyAdapterEnv} from "./status-adapter";
 
 export const SEARCH_RESULT_LIMIT = 50;

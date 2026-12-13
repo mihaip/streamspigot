@@ -1,7 +1,7 @@
-import {APP_NAME} from "$lib/constants";
-import {escapeHtml} from "$lib/html";
-import {sortSearchStatuses} from "$lib/feeder/search";
-import {renderFeed, type FeedOptions, type FeedOutput} from "$lib/status/feed";
+import {APP_NAME} from "@/lib/constants";
+import {escapeHtml} from "@/lib/html";
+import {sortSearchStatuses} from "@/lib/feeder/search";
+import {renderFeed, type FeedOptions, type FeedOutput} from "@/lib/status/feed";
 import type {
     TwitterFetchError,
     TwitterSearchResult,

@@ -1,6 +1,6 @@
 <script lang="ts">
-    import {USER_LINK_STYLE} from "$lib/constants";
-    import type {StatusRepost} from "$lib/status";
+    import {USER_LINK_STYLE} from "@/lib/constants";
+    import type {StatusRepost} from "@/lib/status";
 
     let {repost}: {repost: StatusRepost} = $props();
 

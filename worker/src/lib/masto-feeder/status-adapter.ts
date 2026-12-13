@@ -5,8 +5,8 @@ import type {
     StatusCard,
     StatusIframe,
     StatusPoll,
-} from "$lib/status";
-import {truncate} from "$lib/strings";
+} from "@/lib/status";
+import {truncate} from "@/lib/strings";
 import {type mastodon} from "masto";
 import * as htmlparser2 from "htmlparser2";
 

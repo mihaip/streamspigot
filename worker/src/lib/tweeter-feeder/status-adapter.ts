@@ -11,9 +11,9 @@ import type {
     StatusAttachment,
     StatusCard,
     StatusPoll,
-} from "$lib/status";
-import {escapeHtml, escapeHtmlAttribute, unescapeHtml} from "$lib/html";
-import {truncate} from "$lib/strings";
+} from "@/lib/status";
+import {escapeHtml, escapeHtmlAttribute, unescapeHtml} from "@/lib/html";
+import {truncate} from "@/lib/strings";
 
 const TWITTER_BASE_URL = "https://twitter.com";
 

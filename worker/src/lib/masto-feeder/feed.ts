@@ -1,8 +1,8 @@
-import {APP_NAME} from "$lib/constants";
-import {createRestAPIClient} from "$lib/masto";
+import {APP_NAME} from "@/lib/constants";
+import {createRestAPIClient} from "@/lib/masto";
 import type {mastodon} from "masto";
 import type {MastoFeederSession} from "./types";
-import {renderFeed, type FeedOptions, type FeedOutput} from "$lib/status/feed";
+import {renderFeed, type FeedOptions, type FeedOutput} from "@/lib/status/feed";
 import {toStatus, type MastodonAdapterEnv} from "./status-adapter";
 import {fetchSearchStatuses} from "./search";
 

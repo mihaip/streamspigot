@@ -1,6 +1,6 @@
 import {MastoHttpError, MastoTimeoutError} from "masto";
-import {renderErrorFeed, type FeedErrorKind} from "$lib/feeder/errors";
-import type {FeedOptions, FeedOutput} from "$lib/status/feed";
+import {renderErrorFeed, type FeedErrorKind} from "@/lib/feeder/errors";
+import type {FeedOptions, FeedOutput} from "@/lib/status/feed";
 import type {MastoFeederSession} from "./types";
 
 export async function renderTimelineErrorFeed({

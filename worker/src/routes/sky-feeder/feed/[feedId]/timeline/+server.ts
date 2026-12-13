@@ -1,5 +1,5 @@
-import {parseFeedOptions} from "$lib/feeder/feed-options";
-import {SkyFeederController} from "$lib/sky-feeder/controller";
+import {parseFeedOptions} from "@/lib/feeder/feed-options";
+import {SkyFeederController} from "@/lib/sky-feeder/controller";
 import {error, type RequestHandler} from "@sveltejs/kit";
 
 export const GET: RequestHandler = async event => {

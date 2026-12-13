@@ -1,5 +1,5 @@
-import StatusDisplay from "$lib/components/StatusDisplay.svelte";
-import StatusDisplayDebugHtml from "$lib/components/StatusDisplayDebugHtml.svelte";
+import StatusDisplay from "@/lib/components/StatusDisplay.svelte";
+import StatusDisplayDebugHtml from "@/lib/components/StatusDisplayDebugHtml.svelte";
 import {render} from "svelte/server";
 import type {Status} from ".";
 import debugStyles from "./debug-html.css?inline";

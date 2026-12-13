@@ -1,5 +1,5 @@
-import {MastoFeederKV} from "$lib/masto-feeder/kv";
-import {WorkerKV} from "$lib/kv";
+import {MastoFeederKV} from "@/lib/masto-feeder/kv";
+import {WorkerKV} from "@/lib/kv";
 import {error} from "@sveltejs/kit";
 import type {PageServerLoad} from "./$types";
 
@@ -13,7 +13,7 @@ export const load: PageServerLoad = async event => {
     }
 
     // Validate feed ID exists
-    const mastoFeederKv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const mastoFeederKv = new MastoFeederKV(WorkerKV.fromEnv());
     const session = await mastoFeederKv.getSessionByFeedId(feedId);
     if (!session) {
         return error(404, "Unknown feed ID");

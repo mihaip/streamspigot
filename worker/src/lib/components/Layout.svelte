@@ -1,6 +1,6 @@
 <script lang="ts">
     import {resolve} from "$app/paths";
-    import {APP_NAME} from "$lib/constants";
+    import {APP_NAME} from "@/lib/constants";
     import type {Snippet} from "svelte";
 
     let {
@@ -88,7 +88,7 @@
 
     .header {
         min-height: 194px;
-        background: url($lib/assets/header-background.png) repeat-x;
+        background: url(@/lib/assets/header-background.png) repeat-x;
         position: relative;
     }
 
@@ -96,7 +96,7 @@
         display: block;
         width: 100%;
         height: 194px;
-        background: url($lib/assets/header.png) no-repeat center top;
+        background: url(@/lib/assets/header.png) no-repeat center top;
     }
 
     .app-title h1 {

@@ -1,4 +1,4 @@
-import type {FeederPrefs} from "$lib/feeder/prefs";
+import type {FeederPrefs} from "@/lib/feeder/prefs";
 
 export type SkyFeederSession = {
     sessionId: string;

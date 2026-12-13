@@ -1,4 +1,4 @@
-import type {RequestEvent} from "@sveltejs/kit";
+import {env} from "cloudflare:workers";
 
 export interface KV {
     get(key: string): Promise<string | null>;
@@ -40,11 +40,8 @@ export class WorkerKV implements KV {
         this.#kv = kv;
     }
 
-    static fromEvent(event: RequestEvent): WorkerKV {
-        if (!event.platform) {
-            throw new Error("Cloudflare platform bindings are not available");
-        }
-        return new WorkerKV(event.platform.env.STREAMSPIGOT);
+    static fromEnv(): WorkerKV {
+        return new WorkerKV(env.STREAMSPIGOT);
     }
 
     async get(key: string): Promise<string | null> {

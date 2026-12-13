@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type {Status} from "$lib/status";
+    import type {Status} from "@/lib/status";
     import AccountLink from "./AccountLink.svelte";
     import StatusDisplayContent from "./StatusDisplayContent.svelte";
     import StatusDisplayMetadata from "./StatusDisplayMetadata.svelte";

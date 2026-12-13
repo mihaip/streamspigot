@@ -1,6 +1,6 @@
-import {createRestAPIClient} from "$lib/masto";
-import {sortSearchStatuses} from "$lib/feeder/search";
-import type {FeedOptions} from "$lib/status/feed";
+import {createRestAPIClient} from "@/lib/masto";
+import {sortSearchStatuses} from "@/lib/feeder/search";
+import type {FeedOptions} from "@/lib/status/feed";
 import type {MastoFeederSession} from "./types";
 import {toStatus, type MastodonAdapterEnv} from "./status-adapter";
 

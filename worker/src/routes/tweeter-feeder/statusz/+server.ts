@@ -1,12 +1,12 @@
-import {jsonResponse} from "$lib/feeder/response";
-import {WorkerKV} from "$lib/kv";
-import {errorToMessage, TwitterFetcher} from "$lib/tweeter-feeder/fetcher";
-import {TweeterFeederKV} from "$lib/tweeter-feeder/kv";
-import type {TweeterFeederSession} from "$lib/tweeter-feeder/types";
+import {jsonResponse} from "@/lib/feeder/response";
+import {WorkerKV} from "@/lib/kv";
+import {errorToMessage, TwitterFetcher} from "@/lib/tweeter-feeder/fetcher";
+import {TweeterFeederKV} from "@/lib/tweeter-feeder/kv";
+import type {TweeterFeederSession} from "@/lib/tweeter-feeder/types";
 import type {RequestHandler} from "@sveltejs/kit";
 
-export const GET: RequestHandler = async event => {
-    const tweeterKV = new TweeterFeederKV(WorkerKV.fromEvent(event));
+export const GET: RequestHandler = async () => {
+    const tweeterKV = new TweeterFeederKV(WorkerKV.fromEnv());
     let sessions: TweeterFeederSession[];
     try {
         sessions = await tweeterKV.getSessions();

@@ -1,4 +1,4 @@
-import type {FeedOptions, FeedOutputType} from "$lib/status/feed";
+import type {FeedOptions, FeedOutputType} from "@/lib/status/feed";
 
 export function parseFeedOptions(searchParams: URLSearchParams): FeedOptions {
     return {

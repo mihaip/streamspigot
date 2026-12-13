@@ -1,6 +1,6 @@
-import {TweeterFeederController} from "$lib/tweeter-feeder/controller";
-import type {FeedOutputType} from "$lib/status/feed";
-import {errorToMessage} from "$lib/tweeter-feeder/fetcher";
+import {TweeterFeederController} from "@/lib/tweeter-feeder/controller";
+import type {FeedOutputType} from "@/lib/status/feed";
+import {errorToMessage} from "@/lib/tweeter-feeder/fetcher";
 import {error, isHttpError, type RequestHandler} from "@sveltejs/kit";
 
 export const GET: RequestHandler = async event => {

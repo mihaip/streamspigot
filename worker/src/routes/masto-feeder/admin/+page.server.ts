@@ -6,13 +6,13 @@ import {
     loadMissingMastoFeederAppRecords,
     requireMastoFeederAdmin,
     validateMastoFeederUserTokens,
-} from "$lib/masto-feeder/admin";
+} from "@/lib/masto-feeder/admin";
 import {fail} from "@sveltejs/kit";
 
 export async function load(event) {
     await requireMastoFeederAdmin(event);
     return {
-        overview: await loadMastoFeederAdminOverview(event),
+        overview: await loadMastoFeederAdminOverview(),
     };
 }
 
@@ -25,12 +25,12 @@ export const actions = {
             return fail(400, {error: "Instance URL is required"});
         }
         const result = await loadMastoFeederAppRecord(event, instanceUrl);
-        return {...result, overview: await loadMastoFeederAdminOverview(event)};
+        return {...result, overview: await loadMastoFeederAdminOverview()};
     },
     "load-missing-app-records": async event => {
         await requireMastoFeederAdmin(event);
         const result = await loadMissingMastoFeederAppRecords(event);
-        return {...result, overview: await loadMastoFeederAdminOverview(event)};
+        return {...result, overview: await loadMastoFeederAdminOverview()};
     },
     "delete-app-record": async event => {
         await requireMastoFeederAdmin(event);
@@ -43,7 +43,7 @@ export const actions = {
         if ("error" in result) {
             return fail(400, result);
         }
-        return {...result, overview: await loadMastoFeederAdminOverview(event)};
+        return {...result, overview: await loadMastoFeederAdminOverview()};
     },
     "canonicalize-app-record": async event => {
         await requireMastoFeederAdmin(event);
@@ -59,7 +59,7 @@ export const actions = {
         if ("error" in result) {
             return fail(400, result);
         }
-        return {...result, overview: await loadMastoFeederAdminOverview(event)};
+        return {...result, overview: await loadMastoFeederAdminOverview()};
     },
     "validate-user-tokens": async event => {
         await requireMastoFeederAdmin(event);

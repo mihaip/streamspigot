@@ -11,7 +11,7 @@ The implementation is a Cloudflare Worker in the [`worker/`](worker/) directory.
 
 ## Development
 
-Install dependencies:
+Use Node.js 22.17+ or 24+ and install dependencies:
 
 ```bash
 cd worker
@@ -147,7 +147,8 @@ To build and run a preview version:
 npm run preview
 ```
 
-It will be running at [localhost:4413](http://localhost:4413/).
+It will be running at [localhost:4413](http://localhost:4413/) in the Cloudflare
+Worker runtime, including KV and Durable Object bindings.
 
 ## Deployment
 

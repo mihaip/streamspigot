@@ -1,10 +1,10 @@
 import {
     MastoFeederController,
     resolvePrefs,
-} from "$lib/masto-feeder/controller";
-import {createRestAPIClient} from "$lib/masto";
+} from "@/lib/masto-feeder/controller";
+import {createRestAPIClient} from "@/lib/masto";
 import {fail, isRedirect, redirect} from "@sveltejs/kit";
-import {hasSearchScope} from "$lib/masto-feeder/oauth-scopes";
+import {hasSearchScope} from "@/lib/masto-feeder/oauth-scopes";
 
 export async function load(event) {
     const {session} = await event.parent();

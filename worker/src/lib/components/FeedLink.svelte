@@ -24,15 +24,15 @@
         padding-left: 19px;
         background-position: center left;
         background-repeat: no-repeat;
-        background-image: url($lib/assets/feed-icon.png);
+        background-image: url(@/lib/assets/feed-icon.png);
         background-image: image-set(
-            url($lib/assets/feed-icon.png) 1x,
-            url($lib/assets/feed-icon@2x.png) 2x
+            url(@/lib/assets/feed-icon.png) 1x,
+            url(@/lib/assets/feed-icon@2x.png) 2x
         );
     }
 
     a.json-feed {
         background-size: 16px 16px;
-        background-image: url($lib/assets/jsonfeed-icon.svg);
+        background-image: url(@/lib/assets/jsonfeed-icon.svg);
     }
 </style>

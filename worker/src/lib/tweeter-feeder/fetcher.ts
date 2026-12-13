@@ -1,4 +1,4 @@
-import {errorMessage} from "$lib/feeder/log";
+import {errorMessage} from "@/lib/feeder/log";
 import type {CachedValue, TweeterFeederKV} from "./kv";
 import type {
     TweeterFeederSession,

@@ -9,6 +9,7 @@ Masto Feeder signs in with Mastodon, reads the user's timeline, and renders it a
 ## Active Architecture
 
 - SvelteKit routes live under `worker/src/routes`.
+- SvelteKit 3 configuration lives in `worker/vite.config.ts`. The explicit `@/*` alias maps to `worker/src/*` in Vite and TypeScript.
 - Masto Feeder request handling is centralized in `worker/src/lib/masto-feeder/controller.ts`.
 - The controller owns auth/session/KV concerns and delegates timeline feed rendering to `worker/src/lib/masto-feeder/feed.ts`.
 - `worker/src/lib/masto-feeder/feed.ts` fetches Mastodon API data and adapts statuses into provider-neutral status objects.
@@ -118,7 +119,7 @@ Run commands from `worker/` unless noted otherwise.
 - `npm run types:worker` regenerates `worker-configuration.d.ts` from Wrangler binding config.
 - `npm run check` verifies generated Worker types, then runs Svelte and TypeScript checks.
 - `npm run build` builds the app.
-- `npm run preview` builds and previews the SvelteKit output on `localhost:4413`.
+- `npm run preview` builds and previews the SvelteKit output in the Cloudflare Worker runtime on `localhost:4413`.
 - `npm run preview:worker` builds and starts Wrangler Worker-runtime preview on `localhost:5413`.
 - `npm run deploy` builds and deploys with Wrangler.
 

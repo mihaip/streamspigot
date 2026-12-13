@@ -1,9 +1,9 @@
 <script lang="ts">
     import {asset, resolve} from "$app/paths";
-    import {APP_NAME} from "$lib/constants";
-    import FeedLink from "$lib/components/FeedLink.svelte";
-    import Layout from "$lib/components/Layout.svelte";
-    import SearchFeedSetup from "$lib/components/SearchFeedSetup.svelte";
+    import {APP_NAME} from "@/lib/constants";
+    import FeedLink from "@/lib/components/FeedLink.svelte";
+    import Layout from "@/lib/components/Layout.svelte";
+    import SearchFeedSetup from "@/lib/components/SearchFeedSetup.svelte";
     import type {PageData} from "./$types";
 
     let {data}: {data: PageData} = $props();
@@ -186,7 +186,7 @@
                 aria-label="Subscribe shortcut">
                 <p>
                     <a
-                        href={asset("/shortcuts/Subscribe.shortcut")}
+                        href={asset("shortcuts/Subscribe.shortcut")}
                         download="Subscribe.shortcut"
                         >Download the Subscribe shortcut</a
                     > for iPhone or iPad.

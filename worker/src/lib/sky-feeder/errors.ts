@@ -1,5 +1,5 @@
-import {renderErrorFeed, type FeedErrorKind} from "$lib/feeder/errors";
-import type {FeedOptions, FeedOutput} from "$lib/status/feed";
+import {renderErrorFeed, type FeedErrorKind} from "@/lib/feeder/errors";
+import type {FeedOptions, FeedOutput} from "@/lib/status/feed";
 import type {SkyOAuthSessionHashMaterial} from "./kv";
 import type {SkyFeederSession} from "./types";
 

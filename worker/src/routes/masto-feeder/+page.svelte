@@ -1,9 +1,9 @@
 <script lang="ts">
     import {resolve} from "$app/paths";
-    import {APP_NAME} from "$lib/constants";
-    import FeedLink from "$lib/components/FeedLink.svelte";
-    import Layout from "$lib/components/Layout.svelte";
-    import SearchFeedSetup from "$lib/components/SearchFeedSetup.svelte";
+    import {APP_NAME} from "@/lib/constants";
+    import FeedLink from "@/lib/components/FeedLink.svelte";
+    import Layout from "@/lib/components/Layout.svelte";
+    import SearchFeedSetup from "@/lib/components/SearchFeedSetup.svelte";
     import type {PageProps} from "./$types";
 
     let {data, form}: PageProps = $props();

@@ -1,6 +1,6 @@
 import {error, redirect, type RequestEvent} from "@sveltejs/kit";
-import {createRestAPIClient} from "$lib/masto";
-import {errorMessage} from "$lib/feeder/log";
+import {createRestAPIClient} from "@/lib/masto";
+import {errorMessage} from "@/lib/feeder/log";
 import {MastoFeederController} from "./controller";
 import {MastoFeederKV} from "./kv";
 import {WorkerKV} from "../kv";
@@ -186,10 +186,8 @@ export async function requireMastoFeederAdmin(
     return session;
 }
 
-export async function loadMastoFeederAdminOverview(
-    event: RequestEvent
-): Promise<MastoFeederAdminOverview> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+export async function loadMastoFeederAdminOverview(): Promise<MastoFeederAdminOverview> {
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const [appRecords, sessionRecords] = await Promise.all([
         kv.listApps(),
         kv.listSessions(),
@@ -275,7 +273,7 @@ export async function loadMastoFeederAppRecord(
     event: RequestEvent,
     instanceUrl: string
 ): Promise<AppRecordFetchResult> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const app = await kv.getApp(instanceUrl);
     if (!app) {
         error(404, "Unknown app record");
@@ -287,7 +285,7 @@ export async function loadMastoFeederAppRecord(
 export async function loadMissingMastoFeederAppRecords(
     event: RequestEvent
 ): Promise<AppRecordBulkFetchResult> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const apps = (await kv.listApps())
         .map(record => record.value)
         .filter(app => !app.appRecordFetchedAt);
@@ -319,7 +317,7 @@ export async function deleteMastoFeederAppRecord(
     event: RequestEvent,
     instanceUrl: string
 ): Promise<AppRecordDeleteResult> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const app = await kv.getApp(instanceUrl);
     if (!app) {
         error(404, "Unknown app record");
@@ -342,7 +340,7 @@ export async function canonicalizeMastoFeederAppRecord(
     event: RequestEvent,
     instanceUrl: string
 ): Promise<AppRecordCanonicalizeResult> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const app = await kv.getApp(instanceUrl);
     if (!app) {
         error(404, "Unknown app record");
@@ -462,7 +460,7 @@ export async function validateMastoFeederUserTokens(
     event: RequestEvent,
     canonicalInstanceUrl: string
 ): Promise<MastoFeederAdminTokenValidation> {
-    const kv = new MastoFeederKV(WorkerKV.fromEvent(event));
+    const kv = new MastoFeederKV(WorkerKV.fromEnv());
     const [apps, sessions] = await Promise.all([
         kv.listApps(),
         kv.listSessions(),

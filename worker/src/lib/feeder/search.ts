@@ -1,5 +1,5 @@
-import type {FeedOutputType} from "$lib/status/feed";
-import type {Status} from "$lib/status";
+import type {FeedOutputType} from "@/lib/status/feed";
+import type {Status} from "@/lib/status";
 
 export const MAX_SEARCH_QUERY_LENGTH = 1000;
 

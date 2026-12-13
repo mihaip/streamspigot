@@ -1,4 +1,4 @@
-import {SkyFeederController} from "$lib/sky-feeder/controller";
+import {SkyFeederController} from "@/lib/sky-feeder/controller";
 
 export async function load(event) {
     const controller = new SkyFeederController(event);

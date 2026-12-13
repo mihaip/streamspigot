@@ -1,4 +1,4 @@
-import type {FeedOutput} from "$lib/status/feed";
+import type {FeedOutput} from "@/lib/status/feed";
 
 export function feedOutputResponse({body, contentType}: FeedOutput): Response {
     return new Response(new TextEncoder().encode(body), {

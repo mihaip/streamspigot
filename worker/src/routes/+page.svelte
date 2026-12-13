@@ -1,7 +1,7 @@
 <script lang="ts">
     import {resolve} from "$app/paths";
-    import {APP_NAME} from "$lib/constants";
-    import Layout from "$lib/components/Layout.svelte";
+    import {APP_NAME} from "@/lib/constants";
+    import Layout from "@/lib/components/Layout.svelte";
     import {onMount} from "svelte";
     let email = $state("email");
     let emailHref = $state("mailto:");
