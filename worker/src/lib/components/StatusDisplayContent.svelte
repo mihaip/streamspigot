@@ -13,6 +13,13 @@
 </script>
 
 {@html contentAsHtml}
+{#if status.threadPositionLabel}
+    <!-- NetNewsWire strips background and font styles, but keeps shadows and transforms. -->
+    <span
+        style="display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;height:1.4em;padding:0 .4em;border-radius:1em;box-shadow:inset 0 0 0 2em rgba(128,128,128,.24);opacity:.75;transform:scale(.8);transform-origin:left center"
+        >{status.threadPositionLabel}</span
+    >
+{/if}
 
 {#if status.poll}
     {@const poll = status.poll}

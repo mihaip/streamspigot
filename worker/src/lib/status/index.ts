@@ -11,6 +11,7 @@ export type Status = {
     titleText: string;
     headlineText: string;
     contentHtml: string;
+    threadPositionLabel?: string;
     spoilerText?: string;
     attachments: StatusAttachment[];
     poll?: StatusPoll | null;

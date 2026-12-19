@@ -17,6 +17,7 @@ import {
     AppBskyRichtextFacet,
     ComAtprotoLabelDefs,
 } from "@atproto/api";
+import {INVALID_HANDLE} from "@atproto/syntax";
 
 const BLUESKY_APP_URL = "https://bsky.app";
 
@@ -31,9 +32,12 @@ export function toStatus(
     const repostReason = AppBskyFeedDefs.isReasonRepost(feedPost.reason)
         ? feedPost.reason
         : null;
+    const parent = feedPost.reply?.parent;
+    const replyTo = AppBskyFeedDefs.isPostView(parent) ? parent : null;
     const originalStatus = {
-        ...toStatusFromPost(feedPost.post, env),
-        parentUrl: parentUrl(feedPost),
+        ...toStatusFromPost(feedPost.post, env, replyTo?.author),
+        threadPositionLabel: threadPositionLabel(feedPost),
+        parentUrl: replyTo ? postUrl(replyTo.uri, replyTo.author.handle) : null,
     };
     if (!repostReason) {
         return originalStatus;
@@ -49,6 +53,7 @@ export function toStatus(
         titleText: `${displayName(repostReason.by)}: ↺ ${originalStatus.headlineText}`,
         headlineText: `↺ ${originalStatus.headlineText}`,
         contentHtml: "",
+        threadPositionLabel: undefined,
         attachments: [],
         poll: null,
         card: null,
@@ -65,15 +70,29 @@ export function toStatus(
 
 export function toStatusFromPost(
     post: AppBskyFeedDefs.PostView,
-    env: BlueskyAdapterEnv
+    env: BlueskyAdapterEnv,
+    replyTo?: AppBskyFeedDefs.PostView["author"]
 ): Status {
     const record = asPostRecord(post.record);
     const createdAt = record?.createdAt ?? post.indexedAt;
-    const contentHtml = record
+    let contentHtml = record
         ? textWithFacetsAsHtml(record.text, record.facets)
         : "";
+    let text = record?.text ?? "";
+    // Facet byte offsets refer to the original text, before the reply prefix.
+    const account =
+        record && replyTo && replyTo.did !== post.author.did
+            ? replyMentionAccount(record, replyTo)
+            : null;
+    if (account) {
+        const mention = `@${account.displayUsername ?? account.username}`;
+        text = `${mention} ${text}`;
+        contentHtml = [linkAsHtml(account.url, mention), contentHtml]
+            .filter(Boolean)
+            .join(" ");
+    }
     const quote = quoteFromEmbed(post.embed, env);
-    const headlineText = headlineAsText(record?.text ?? "", quote);
+    const headlineText = headlineAsText(text, quote);
 
     return {
         id: post.uri,
@@ -178,12 +197,38 @@ function postUrl(uri: string, handle = uri.split("/")[2]): string {
     return `${BLUESKY_APP_URL}/profile/${handle}/post/${rkey}`;
 }
 
-function parentUrl(feedPost: AppBskyFeedDefs.FeedViewPost): string | null {
-    const parent = feedPost.reply?.parent;
-    if (!AppBskyFeedDefs.isPostView(parent)) {
+function threadPositionLabel({
+    opThreadPostIndex: index,
+    opThreadPostCount: count,
+}: AppBskyFeedDefs.FeedViewPost): string | undefined {
+    if (index && count && count > 1 && index >= 1 && index <= count) {
+        return `${index}/${count}`;
+    }
+    return undefined;
+}
+
+function replyMentionAccount(
+    record: BlueskyPostRecord,
+    author: AppBskyFeedDefs.PostView["author"]
+): StatusAccount | null {
+    if (!author.handle || author.handle === INVALID_HANDLE) {
         return null;
     }
-    return postUrl(parent.uri, parent.author.handle);
+    const account = toStatusAccount(author);
+    const handle = record.text.match(/^\s*@([\w.-]*\w)/)?.[1].toLowerCase();
+    if (
+        handle &&
+        (handle === account.username || handle === account.displayUsername)
+    ) {
+        return null;
+    }
+    const firstFacet = record.facets?.find(
+        facet => facet.index.byteStart === 0
+    );
+    const mentioned = firstFacet?.features.some(
+        f => AppBskyRichtextFacet.isMention(f) && f.did === author.did
+    );
+    return mentioned ? null : account;
 }
 
 function formatCreatedAt(createdAt: string, env: BlueskyAdapterEnv): string {
@@ -251,9 +296,11 @@ function facetAsHtml(text: string, facet: AppBskyRichtextFacet.Main): string {
         href = `${BLUESKY_APP_URL}/hashtag/${encodeURIComponent(feature.tag)}`;
     }
 
-    return href
-        ? `<a href="${escapeHtmlAttribute(href)}" rel="external">${escapeHtml(text)}</a>`
-        : escapeHtml(text);
+    return href ? linkAsHtml(href, text) : escapeHtml(text);
+}
+
+function linkAsHtml(href: string, text: string): string {
+    return `<a href="${escapeHtmlAttribute(href)}" rel="external">${escapeHtml(text)}</a>`;
 }
 
 function safeHttpUrl(uri: string): string | null {
