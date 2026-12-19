@@ -139,6 +139,7 @@ function toStatusAccount(
     return {
         displayName: displayName(account),
         username: account.handle,
+        displayUsername: account.handle.replace(/\.bsky\.social$/, ""),
         url: `${BLUESKY_APP_URL}/profile/${account.handle || account.did}`,
         avatarUrl: account.avatar ?? "",
     };

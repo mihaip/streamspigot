@@ -13,10 +13,9 @@
         includeStatusJson?: boolean;
     } = $props();
     let repost = $derived(status.repost);
-    // Reposts keep the sharing event's metadata alongside the original author/content.
+    // Each byline uses its own post time; the attribution shows the repost event time.
     let contentStatus = $derived(repost?.status ?? status);
 
-    const avatarCellStyle = "width:48px;padding:0 .75em 0 0;display:table-cell";
 </script>
 
 <div style="overflow-wrap:anywhere">
@@ -24,19 +23,15 @@
         NNW removes article stylesheets, so feed layout styles must stay inline.
         Use divs for the header table: NNW adds borders and padding to real tables.
     -->
+    {#if repost}
+        <div style="margin-bottom:.75em">
+            <StatusRepostAttribution {repost} {status} />
+        </div>
+    {/if}
     <div style="display:table;border-collapse:collapse;width:100%;table-layout:fixed">
-        {#if repost}
-            <div style="display:table-row">
-                <!-- Match the avatar cell below so attribution starts at the author text. -->
-                <div style={avatarCellStyle}></div>
-                <div style="display:table-cell;padding-bottom:.5em">
-                    <StatusRepostAttribution {repost} />
-                </div>
-            </div>
-        {/if}
         <div style="display:table-row">
             <div
-                style="{avatarCellStyle};vertical-align:middle">
+                style="width:48px;padding:0 .75em 0 0;display:table-cell;vertical-align:middle">
                 <a href={contentStatus.author.url} rel="external" style="display:block">
                     <img
                         src={contentStatus.author.avatarUrl}
@@ -48,16 +43,14 @@
                 </a>
             </div>
             <div style="display:table-cell;vertical-align:middle">
-                <!-- Narrow headers wrap metadata below the author instead of crowding links. -->
-                <div style="display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:.75em;row-gap:.35em">
-                    <!--
-                        NNW's font stripping also clears line-height. 1lh measures the reader's
-                        inherited line box; margins trim its leading to a compact 1.15em.
-                    -->
-                    <div style="flex:1 1 7em;min-width:0;margin:calc((1.15em - 1lh)/2) 0">
-                        <AccountLink account={contentStatus.author} />
-                    </div>
-                    <StatusDisplayMetadata {status} />
+                <!--
+                    NNW's font stripping also clears line-height. 1lh measures the reader's
+                    inherited line box; margins trim its leading to a compact 1.15em.
+                -->
+                <div style="margin:calc((1.15em - 1lh)/2) 0">
+                    <AccountLink account={contentStatus.author}>
+                        <StatusDisplayMetadata status={contentStatus} />
+                    </AccountLink>
                 </div>
             </div>
         </div>

@@ -1,15 +1,28 @@
 <script lang="ts">
+    import type {Snippet} from "svelte";
     import {USER_LINK_STYLE} from "@/lib/constants";
     import type {StatusAccount} from "@/lib/status";
 
-    let {account}: {account: StatusAccount} = $props();
+    let {
+        account,
+        children,
+    }: {
+        account: StatusAccount;
+        children?: Snippet;
+    } = $props();
 </script>
 
-<!-- NNW strips line-height; pull the handle up by the reader line box's extra leading. -->
 <b style="display:block">{account.displayName}</b>
-<a
-    href={account.url}
-    rel="external"
-    style="{USER_LINK_STYLE};opacity:.7;text-decoration:none;display:block;margin-top:calc(1.15em - 1lh)"
-    >@{account.username}</a
->
+<!--
+    NNW strips font-size and line-height. Scale the whole username/metadata line
+    together after WebKit's minimum font size; margins trim inherited leading.
+-->
+<div style="margin:calc(1.15em - 1lh) 0 0;transform:scale(.9);transform-origin:left center;opacity:.7">
+    <a
+        href={account.url}
+        rel="external"
+        style="{USER_LINK_STYLE};text-decoration:none"
+        >@{account.displayUsername ?? account.username}</a
+    >
+    {@render children?.()}
+</div>

@@ -1,30 +1,35 @@
 <script lang="ts">
+    import {USER_LINK_STYLE} from "@/lib/constants";
     import type {Status} from "@/lib/status";
 
     let {status}: {status: Status} = $props();
 </script>
 
 <!--
-    NNW strips CSS font sizes and line-height, and its WebView enforces a 12px minimum.
-    Transform scales the rendered text below that minimum; zoom is still clamped.
-    Keep the original layout space and anchor the smaller text to the right edge.
-    The 1lh margins trim inherited leading without relying on a line-height override.
+    Inherit the username's size; AccountLink scales and subdues the whole line.
+    Keep metadata inline: NNW gives divs auto side margins, which spread flex items apart.
+    Ordinary spaces allow wrapping between fields; each link stays with its separator.
 -->
-<small
-    style="display:block;flex:0 1 auto;max-width:100%;text-align:right;margin:calc((1.15em - 1lh)/2) 0 calc((1.15em - 1lh)/2) auto;transform:scale(.85);transform-origin:top right;opacity:.7">
-    <a
-        href={status.permalink}
-        rel="external"
-        style="text-decoration:none">{status.createdAtLabel}</a
-    >
-    {#if status.applicationName}
-        <span style="display:block;margin-top:calc(1.15em - 1lh)">from {status.applicationName}</span>
-    {/if}
-    {#if status.parentUrl}
-        <a
-            href={status.parentUrl}
+<span style={USER_LINK_STYLE}>
+    &#32;
+    <span style="white-space:nowrap">
+        <span aria-hidden="true">·</span>&#32;<a
+            href={status.permalink}
             rel="external"
-            style="display:block;margin-top:calc(1.15em - 1lh);text-decoration:none">in reply to</a
+            style="text-decoration:none">{status.createdAtLabel}</a
         >
+    </span>
+    {#if status.parentUrl}
+        <span>&#32;<span style="white-space:nowrap">
+                <span aria-hidden="true">·</span>&#32;<a
+                    href={status.parentUrl}
+                    rel="external"
+                    style="text-decoration:none">in reply to</a
+                >
+            </span>
+        </span>
     {/if}
-</small>
+    {#if status.applicationName}
+        <span>&#32;<span aria-hidden="true">·</span> from {status.applicationName}</span>
+    {/if}
+</span>

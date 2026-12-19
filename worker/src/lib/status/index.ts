@@ -65,6 +65,8 @@ export type StatusPollOption = {
 export type StatusAccount = {
     displayName: string;
     username: string;
+    // Optional presentation only; username and profile URLs retain the full handle.
+    displayUsername?: string;
     url: string;
     avatarUrl: string;
 };
